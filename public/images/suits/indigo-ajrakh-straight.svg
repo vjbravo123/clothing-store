@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" width="800" height="920">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+    <linearGradient id="fabric" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e40af"/>
+      <stop offset="55%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="pat" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M12 3 L19 12 L12 21 L5 12 Z" fill="none" stroke="#fbbf24" stroke-width="1.1" opacity="0.55"/>
+      <circle cx="12" cy="12" r="1.8" fill="#fbbf24" opacity="0.7"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="460" fill="url(#bg)"/>
+  <circle cx="200" cy="215" r="175" fill="url(#halo)"/>
+  <path d="M44 430 V170 C44 82 114 28 200 28 C286 28 356 82 356 170 V430" fill="none" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.6"/>
+  <path d="M54 430 V174 C54 92 119 40 200 40 C281 40 346 92 346 174 V430" fill="none" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1"/>
+  <path d="M188 54 H212 L208 76 H192 Z" fill="#78350f"/>
+  <ellipse cx="200" cy="54" rx="14" ry="5" fill="#b45309"/>
+  <path d="M150 92 Q200 72 250 92" fill="none" stroke="#92400e" stroke-width="3.5" stroke-linecap="round"/>
+  
+    <path d="M162 290 L154 392 L182 392 L196 296 L204 296 L218 392 L246 392 L238 290 Z" fill="#172554" stroke="#fbbf24" stroke-width="1.1"/>
+    <path d="M150 92 L114 150 L132 160 L158 124 Z" fill="url(#fabric)" stroke="#fbbf24" stroke-width="1.2"/>
+    <path d="M250 92 L286 150 L268 160 L242 124 Z" fill="url(#fabric)" stroke="#fbbf24" stroke-width="1.2"/>
+    <path d="M150 92 L176 86 Q200 104 224 86 L250 92 L248 332 L152 332 Z" fill="url(#fabric)" stroke="#fbbf24" stroke-width="1.6"/>
+    <path d="M154 116 L246 116 L246 328 L154 328 Z" fill="url(#pat)"/>
+    <path d="M178 86 Q200 106 222 86 L216 146 L200 158 L184 146 Z" fill="#172554" stroke="#fbbf24" stroke-width="2"/>
+    <path d="M152 316 H248 V332 H152 Z" fill="#fbbf24"/>
+    <path d="M224 88 C258 128 272 222 296 328 L272 338 C248 238 236 148 212 102 Z" fill="#b45309" fill-opacity="0.86" stroke="#fbbf24" stroke-width="1.4"/>
+  
+  <ellipse cx="200" cy="414" rx="92" ry="12" fill="#4c0519" fill-opacity="0.12"/>
+</svg>

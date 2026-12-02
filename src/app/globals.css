@@ -1,0 +1,472 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-heading: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+  --background: #fffbeb;
+  --foreground: #29161b;
+  --card: #fffdf7;
+  --card-foreground: #29161b;
+  --popover: #fffdf7;
+  --popover-foreground: #29161b;
+  --primary: #9f1239;
+  --primary-foreground: #fffbeb;
+  --secondary: #fef3c7;
+  --secondary-foreground: #4c0519;
+  --muted: #fde68a;
+  --muted-foreground: #6b4c53;
+  --accent: #f59e0b;
+  --accent-foreground: #4c0519;
+  --destructive: #dc2626;
+  --border: #f3d6a4;
+  --input: #e5c694;
+  --ring: #9f1239;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-heading);
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Visually hidden utility (accessible to screen readers) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Boutique fabric texture & subtle zari radial glow */
+.boutique-hero-bg {
+  background-color: #fffbeb;
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(245, 158, 11, 0.14), transparent 46%),
+    radial-gradient(circle at 84% 25%, rgba(159, 18, 57, 0.09), transparent 48%),
+    radial-gradient(circle at 50% 88%, rgba(251, 191, 36, 0.12), transparent 52%);
+}
+
+.zari-dots-bg {
+  background-image: radial-gradient(rgba(159, 18, 57, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* GPU-composited boutique animations gated behind prefers-reduced-motion */
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.92);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(26px, 48vh, 0) rotate(140deg) scale(1);
+    opacity: 0.65;
+  }
+  88% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(-18px, 108vh, 0) rotate(290deg) scale(0.88);
+    opacity: 0;
+  }
+}
+
+@keyframes gentleSway {
+  0%,
+  100% {
+    transform: rotate(-2.4deg);
+  }
+  50% {
+    transform: rotate(2.4deg);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes sparklePulse {
+  0%,
+  100% {
+    transform: scale(0.86) rotate(0deg);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.16) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+@keyframes threadDash {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes tickDraw {
+  from {
+    stroke-dashoffset: 60;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ringExpand {
+  from {
+    stroke-dashoffset: 164;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mandalaSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes zariCircleDraw {
+  from {
+    stroke-dashoffset: 628;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes preloaderProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes wordmarkRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-petal-fall {
+    animation-name: petalFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform, opacity;
+  }
+
+  .animate-gentle-sway {
+    animation: gentleSway 4.2s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: top center;
+  }
+
+  .animate-float-slow {
+    animation: floatSlow 4.8s ease-in-out infinite;
+  }
+
+  .animate-sparkle {
+    animation: sparklePulse 2.8s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .animate-thread-dash {
+    animation: threadDash 5.5s linear infinite;
+  }
+
+  .animate-ring-draw {
+    stroke-dasharray: 164;
+    stroke-dashoffset: 164;
+    animation: ringExpand 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-tick-draw {
+    stroke-dasharray: 60;
+    stroke-dashoffset: 60;
+    animation: tickDraw 0.45s 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-mandala-spin {
+    animation: mandalaSpin 18s linear infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .animate-zari-circle {
+    stroke-dasharray: 628;
+    stroke-dashoffset: 628;
+    animation: zariCircleDraw 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-preloader-bar {
+    transform-origin: left center;
+    animation: preloaderProgress 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-wordmark-rise {
+    animation: wordmarkRise 0.7s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-petal-fall {
+    opacity: 0.25;
+  }
+  .animate-ring-draw,
+  .animate-tick-draw,
+  .animate-zari-circle {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Native Modal <dialog> top-layer animations & scroll containment */
+dialog.boutique-modal {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.boutique-modal {
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+dialog.boutique-modal[open] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.boutique-modal[open] {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@starting-style {
+  dialog.boutique-modal[open] {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.boutique-modal[open] {
+      transform: translateY(10px) scale(0.97);
+    }
+  }
+}
+
+dialog.boutique-modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.boutique-modal::backdrop {
+  background-color: rgba(44, 6, 18, 0);
+  backdrop-filter: blur(0px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.boutique-modal[open]::backdrop {
+  background-color: rgba(44, 6, 18, 0.56);
+  backdrop-filter: blur(4px);
+}
+
+@starting-style {
+  dialog.boutique-modal[open]::backdrop {
+    background-color: rgba(44, 6, 18, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.boutique-modal,
+  dialog.boutique-modal::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+/* Native Navigation Drawer with scroll-snap & scroll-driven backdrop */
+.Drawer {
+  --drawer-width: min(21rem, 84dvw, 100dvw - 24px);
+  --drawer-backdrop: 0;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.Drawer::backdrop {
+  background: #2c0612;
+  opacity: calc(var(--drawer-backdrop) * 0.58);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.Drawer-scroller {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--drawer-width) 100%;
+  overflow-x: scroll;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.Drawer-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .Drawer-scroller {
+    scroll-behavior: smooth;
+  }
+}
+
+.Drawer-scroller::after {
+  content: "";
+  scroll-snap-align: end;
+  scroll-initial-target: nearest;
+}
+
+.Drawer-sheet {
+  height: 100svh;
+  overflow-y: auto;
+  scroll-snap-align: start;
+  scrollbar-width: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @property --drawer-backdrop {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
+
+  .Drawer {
+    timeline-scope: --drawer-fade;
+    animation: fade-drawer-backdrop linear both;
+    animation-timeline: --drawer-fade;
+  }
+
+  .Drawer-scroller {
+    scroll-timeline: --drawer-fade x;
+  }
+
+  @keyframes fade-drawer-backdrop {
+    0% {
+      --drawer-backdrop: 1;
+    }
+    100% {
+      --drawer-backdrop: 0;
+    }
+  }
+}
+
+/* Form validation after interaction (:user-invalid / :user-valid) */
+.boutique-field :is(input, textarea, select):is(:user-invalid, .user-invalid-fallback) {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.boutique-field :is(input, textarea, select):is(:user-valid, .user-valid-fallback) {
+  border-color: #15803d;
+}
+
+.boutique-field .error-msg {
+  display: none;
+}
+
+.boutique-field :is(input, textarea, select):is(:user-invalid, .user-invalid-fallback) ~ .error-msg {
+  display: flex;
+}

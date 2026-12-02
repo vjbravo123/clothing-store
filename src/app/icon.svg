@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9f1239" />
+      <stop offset="100%" stop-color="#4c0519" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)" />
+  <rect
+    x="4"
+    y="4"
+    width="56"
+    height="56"
+    rx="13"
+    fill="none"
+    stroke="#fbbf24"
+    stroke-opacity="0.5"
+    stroke-width="1.5"
+  />
+  <!-- Golden Thread Spool -->
+  <rect x="21" y="16" width="22" height="32" rx="3" fill="url(#gold)" />
+  <rect x="17" y="13" width="30" height="5" rx="2.5" fill="#fde68a" />
+  <rect x="17" y="46" width="30" height="5" rx="2.5" fill="#fde68a" />
+  <line x1="21" y1="24" x2="43" y2="26" stroke="#92400e" stroke-opacity="0.35" stroke-width="1.5" />
+  <line x1="21" y1="31" x2="43" y2="33" stroke="#92400e" stroke-opacity="0.35" stroke-width="1.5" />
+  <line x1="21" y1="38" x2="43" y2="40" stroke="#92400e" stroke-opacity="0.35" stroke-width="1.5" />
+  <!-- Crossed Needle -->
+  <path d="M14 50 L50 14" stroke="#fffbeb" stroke-width="3.2" stroke-linecap="round" />
+  <circle cx="47.5" cy="16.5" r="2" fill="#9f1239" />
+</svg>

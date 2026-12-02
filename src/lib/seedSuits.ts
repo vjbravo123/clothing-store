@@ -1,0 +1,145 @@
+export const DEFAULT_SUITS = [
+  {
+    name: "Maharani Velvet Zari Anarkali",
+    category: "Anarkali",
+    fabric: "Pure Silk Velvet & Organza Dupatta",
+    description:
+      "Deep wine-maroon flared Anarkali embellished with antique gold zari butis, gota-patti hemline, and a sheer saffron organza dupatta.",
+    image: "/images/suits/royal-maroon-anarkali.svg",
+    price: 6800,
+    discountPrice: 5440,
+    inStock: true,
+  },
+  {
+    name: "Surya Marigold Chanderi Anarkali",
+    category: "Anarkali",
+    fabric: "Handloom Chanderi Silk",
+    description:
+      "Festive saffron-gold Chanderi Anarkali finished with delicate lotus motifs, piped neckline, and contrast crimson silk dupatta.",
+    image: "/images/suits/saffron-chanderi-anarkali.svg",
+    price: 5400,
+    discountPrice: 4320,
+    inStock: true,
+  },
+  {
+    name: "Panna Zardozi Silk Anarkali",
+    category: "Anarkali",
+    fabric: "Mulberry Silk & Tissue Dupatta",
+    description:
+      "Emerald green floor-length Anarkali featuring hand-worked zardozi neckline embroidery and subtle golden sheen across 16 kalis.",
+    image: "/images/suits/emerald-zari-anarkali.svg",
+    price: 7200,
+    discountPrice: 5760,
+    inStock: true,
+  },
+  {
+    name: "Noor Lucknowi Chikankari Set",
+    category: "Anarkali",
+    fabric: "Pure Georgette & Cotton Lining",
+    description:
+      "Ivory hand-embroidered Lucknowi Chikankari Anarkali paired with rose-blush scalloped dupatta for daytime pujas and sangeet mornings.",
+    image: "/images/suits/ivory-chikankari-anarkali.svg",
+    price: 4950,
+    discountPrice: 4200,
+    inStock: true,
+  },
+  {
+    name: "Amritsari Phulkari Patiala Suit",
+    category: "Patiala",
+    fabric: "Raw Silk Kurti & Phulkari Dupatta",
+    description:
+      "Classic Punjabi crimson kurti and deeply pleated Patiala salwar elevated with a vibrant hand-stitched saffron Phulkari dupatta.",
+    image: "/images/suits/phulkari-patiala-suit.svg",
+    price: 4600,
+    discountPrice: 3450,
+    inStock: true,
+  },
+  {
+    name: "Haldi Mirror-Work Cotton Patiala",
+    category: "Patiala",
+    fabric: "Breathable Cambric Cotton",
+    description:
+      "Sunlit mustard yellow Patiala suit adorned with authentic Rajasthani mirror-work yoke and soft maroon mulmul dupatta.",
+    image: "/images/suits/mustard-cotton-patiala.svg",
+    price: 3200,
+    discountPrice: 2560,
+    inStock: true,
+  },
+  {
+    name: "Gulabo Silk Pleated Patiala",
+    category: "Patiala",
+    fabric: "Chanderi & Crepe Silk",
+    description:
+      "Rani pink festive Patiala set with golden gota trim on the salwar cuffs and lightweight shimmer dupatta.",
+    image: "/images/suits/rani-silk-patiala.svg",
+    price: 4400,
+    discountPrice: 3740,
+    inStock: true,
+  },
+  {
+    name: "Kashi Wine Banarasi Straight Suit",
+    category: "Straight",
+    fabric: "Katan Banarasi Silk Brocade",
+    description:
+      "Timeless maroon Banarasi straight kurta woven with antique gold brocade dots, paired with churidar trousers and zari-bordered dupatta.",
+    image: "/images/suits/banarasi-straight-suit.svg",
+    price: 5900,
+    discountPrice: 4720,
+    inStock: true,
+  },
+  {
+    name: "Gulabi Organza Scallop Suit",
+    category: "Straight",
+    fabric: "Silk Organza & Santoon",
+    description:
+      "Dusty rose straight-cut suit with fine floral embroidery, pearl-edged neckline, and dreamy ivory organza dupatta.",
+    image: "/images/suits/rose-organza-straight.svg",
+    price: 4200,
+    discountPrice: 3570,
+    inStock: true,
+  },
+  {
+    name: "Neelam Ajrakh Handblock Suit",
+    category: "Straight",
+    fabric: "Handblock Cotton & Kota Doria",
+    description:
+      "Artisanal indigo Ajrakh printed straight kurta with rust-gold embroidered placket and airy Kota Doria dupatta.",
+    image: "/images/suits/indigo-ajrakh-straight.svg",
+    price: 2950,
+    discountPrice: 2490,
+    inStock: true,
+  },
+  {
+    name: "Sindoori Gota-Patti Sharara",
+    category: "Sharara",
+    fabric: "Pure Georgette & Zari Gota",
+    description:
+      "Celebratory crimson short kurti and double-tiered flared sharara finished with luminous gold gota-patti borders.",
+    image: "/images/suits/crimson-gota-sharara.svg",
+    price: 6500,
+    discountPrice: 4875,
+    inStock: true,
+  },
+  {
+    name: "Mayuri Teal Velvet Sharara",
+    category: "Sharara",
+    fabric: "Micro Velvet & Silk",
+    description:
+      "Peacock teal winter wedding sharara set accented with lotus-inspired gold embroidery and warm saffron dupatta.",
+    image: "/images/suits/peacock-teal-sharara.svg",
+    price: 7400,
+    discountPrice: 5920,
+    inStock: true,
+  },
+  {
+    name: "Zardozi Champagne Tissue Sharara",
+    category: "Sharara",
+    fabric: "Banarasi Tissue Silk",
+    description:
+      "Luminous champagne-gold tissue sharara ensemble edged with deep maroon piping for effortless wedding elegance.",
+    image: "/images/suits/champagne-tissue-sharara.svg",
+    price: 6900,
+    discountPrice: 5865,
+    inStock: true,
+  },
+];
