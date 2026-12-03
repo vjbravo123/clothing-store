@@ -1,172 +1,245 @@
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
-import WhatsAppIcon from "@/components/svg/WhatsAppIcon";
-import { buildSuitOrderWhatsAppUrl, formatINR } from "@/lib/whatsapp";
-import type { Suit } from "../suitsSlice";
-import { ArrowUpRight, Eye, Images, Scissors } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { AlertCircle, CheckCircle2, Loader2, ShoppingBag, X } from "lucide-react";
 
-export default function SuitCard({
-  suit,
-  onQuickView,
+const fieldClass =
+  "min-h-12 rounded-xl border-amber-300 bg-white px-3.5 text-base text-rose-950 placeholder:text-[#9c7f85] focus-visible:border-rose-900 focus-visible:ring-rose-900/20";
+
+export default function PurchaseRequestButton({
+  suitId,
+  suitName,
+  option,
+  disabled,
+  compact,
 }: {
-  suit: Suit;
-  onQuickView?: (suit: Suit) => void;
+  suitId: string;
+  suitName: string;
+  option?: string;
+  disabled?: boolean;
+  /** Smaller pill for the mobile sticky bar */
+  compact?: boolean;
 }) {
-  const off = suit.discountPrice
-    ? Math.round(100 - (suit.discountPrice / suit.price) * 100)
-    : 0;
-  const finalPrice = suit.discountPrice ?? suit.price;
-  const detailHref = `/suits/${suit._id}`;
-  const whatsappUrl = buildSuitOrderWhatsAppUrl(suit);
-  const photos = Array.from(new Set((suit.images ?? []).filter(Boolean)));
-  const secondImage = photos.find((u) => u !== suit.image);
-  const inStock = suit.inStock !== false;
+  const uid = useId();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [note, setNote] = useState("");
+  const [state, setState] = useState<"idle" | "loading" | "done" | "error">("idle");
+  const [message, setMessage] = useState("");
+  const [attempted, setAttempted] = useState(false);
+
+  const nameOk = name.trim().length >= 2;
+  const phoneOk = /^\d{10}$/.test(phone);
+
+  const open = () => {
+    setState("idle");
+    setMessage("");
+    setAttempted(false);
+    document.body.style.overflow = "hidden";
+    dialogRef.current?.showModal();
+  };
+  const close = () => dialogRef.current?.close();
+
+  // Restore page scroll when the dialog closes; clear the form after a successful send.
+  useEffect(() => {
+    const d = dialogRef.current;
+    if (!d) return;
+    const onClose = () => {
+      document.body.style.overflow = "";
+      if (state === "done") {
+        setName("");
+        setPhone("");
+        setNote("");
+      }
+    };
+    d.addEventListener("close", onClose);
+    return () => {
+      d.removeEventListener("close", onClose);
+      document.body.style.overflow = "";
+    };
+  }, [state]);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAttempted(true);
+    if (!nameOk || !phoneOk) return;
+
+    setState("loading");
+    try {
+      const r = await fetch("/api/purchase-requests", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ suitId, name, phone, note, option }),
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        setMessage(data?.error || "Something went wrong. Please try again.");
+        setState("error");
+        return;
+      }
+      setState("done");
+    } catch {
+      setMessage("Network error. Please try again.");
+      setState("error");
+    }
+  };
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.25rem] bg-[#fffdf7] p-1.5 shadow-[0_1px_2px_rgba(76,5,25,0.06),0_8px_24px_-12px_rgba(76,5,25,0.18)] ring-1 ring-amber-300/60 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_2px_4px_rgba(76,5,25,0.06),0_24px_40px_-16px_rgba(76,5,25,0.32)] hover:ring-amber-400/80 sm:rounded-3xl sm:p-2">
-      {/* Image frame */}
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[0.9rem] bg-gradient-to-b from-amber-50 to-rose-50 sm:rounded-[1.15rem]">
-        <Link
-          href={detailHref}
-          aria-label={`View details for ${suit.name}`}
-          className="block h-full w-full focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-rose-900"
-        >
-          {suit.image && (
-            <Image
-              src={suit.image}
-              alt={suit.name}
-              width={400}
-              height={500}
-              unoptimized
-              className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
-                secondImage ? "md:group-hover:opacity-0" : ""
-              }`}
-            />
-          )}
-          {secondImage && (
-            <Image
-              src={secondImage}
-              alt=""
-              aria-hidden="true"
-              width={400}
-              height={500}
-              unoptimized
-              className="absolute inset-0 hidden h-full w-full object-cover opacity-0 transition-all duration-700 ease-out group-hover:scale-105 md:block md:group-hover:opacity-100"
-            />
-          )}
-        </Link>
+    <>
+      <button
+        type="button"
+        onClick={open}
+        disabled={disabled}
+        className={
+          compact
+            ? "inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full border-2 border-rose-900 bg-white px-3 text-sm font-semibold text-rose-900 transition-all active:bg-rose-900 active:text-amber-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-900 disabled:cursor-not-allowed disabled:opacity-50"
+            : "inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2.5 rounded-full border-2 border-rose-900 bg-white px-7 py-3 text-base font-semibold text-rose-900 transition-all hover:bg-rose-900 hover:text-amber-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-900 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50"
+        }
+      >
+        <ShoppingBag className={compact ? "size-4" : "size-5"} aria-hidden="true" />
+        {compact ? "Request" : "Request to Purchase"}
+      </button>
 
-        {/* Soft gradient so overlays stay legible on any image */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-rose-950/35 to-transparent"
-        />
-
-        {/* Discount ribbon */}
-        {off > 0 && (
-          <span className="pointer-events-none absolute left-0 top-3 z-10 rounded-r-full bg-gradient-to-r from-rose-900 to-rose-700 py-1 pl-2.5 pr-3 text-[10px] font-bold uppercase tracking-wider text-amber-50 shadow-md sm:top-4 sm:py-1.5 sm:pl-3.5 sm:pr-4 sm:text-xs">
-            {off}% off
-          </span>
-        )}
-
-        {/* Availability */}
-        <span
-          className={`pointer-events-none absolute right-2 top-2 z-10 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold shadow-sm backdrop-blur-sm sm:right-3 sm:top-3 sm:text-[11px] ${
-            inStock ? "text-emerald-700" : "text-amber-800"
-          }`}
-        >
-          {inStock ? (
-            <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-          ) : (
-            <Scissors className="size-2.5" aria-hidden="true" />
-          )}
-          {inStock ? "In stock" : "Made to order"}
-        </span>
-
-        {photos.length > 1 && (
-          <span className="pointer-events-none absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-rose-950/70 px-2 py-0.5 text-[10px] font-semibold text-amber-50 backdrop-blur-sm sm:bottom-3 sm:left-3 sm:text-[11px]">
-            <Images className="size-3" aria-hidden="true" />
-            {photos.length}
-          </span>
-        )}
-
-        {onQuickView && (
-          <button
-            type="button"
-            onClick={() => onQuickView(suit)}
-            className="absolute bottom-2 right-2 inline-flex size-9 items-center justify-center gap-1.5 rounded-full bg-white/95 text-xs font-semibold text-rose-950 shadow-md backdrop-blur-sm transition-all hover:bg-rose-900 hover:text-amber-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-900 sm:bottom-3 sm:right-3 sm:h-9 sm:w-auto sm:px-3.5 md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:focus-visible:translate-y-0 md:focus-visible:opacity-100"
-            aria-label={`Quick view ${suit.name}`}
-          >
-            <Eye className="size-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Quick view</span>
-          </button>
-        )}
-      </div>
-
-      {/* Body */}
-      <div className="flex flex-1 flex-col gap-2.5 px-2 pb-2 pt-3 sm:gap-3 sm:px-3 sm:pb-3 sm:pt-4">
-        <div className="space-y-1">
-          <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-rose-700 sm:text-[11px] sm:tracking-[0.2em]">
-            <span className="h-px w-4 bg-amber-400 sm:w-5" aria-hidden="true" />
-            <span className="truncate">{suit.category}</span>
-          </p>
-          <h3 className="font-display line-clamp-2 min-h-[2.5em] text-[1.05rem] font-bold leading-tight text-rose-950 sm:text-[1.35rem]">
-            <Link
-              href={detailHref}
-              className="transition-colors hover:text-rose-800 focus-visible:outline-2 focus-visible:outline-rose-900"
+      <dialog
+        ref={dialogRef}
+        aria-labelledby={`${uid}-title`}
+        onClick={(e) => {
+          if (e.target === dialogRef.current) close();
+        }}
+        className="m-auto max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-md overflow-y-auto rounded-3xl border border-amber-200 bg-[#fffdf7] p-0 shadow-2xl backdrop:bg-rose-950/50"
+      >
+        <div className="p-5 sm:p-7">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h2 id={`${uid}-title`} className="font-display text-2xl font-bold text-rose-950">
+                {state === "done" ? "Request Sent!" : "Request to Purchase"}
+              </h2>
+              {state !== "done" && (
+                <p className="mt-1 text-xs text-[#6b4c53]">
+                  {suitName}
+                  {option ? ` · ${option}` : ""}
+                </p>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={close}
+              aria-label="Close"
+              className="rounded-full p-1.5 text-rose-900 transition hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-rose-900"
             >
-              {suit.name}
-            </Link>
-          </h3>
-          {suit.fabric && (
-            <p className="line-clamp-1 text-[11px] font-medium text-[#7a5a62] sm:text-xs">
-              {suit.fabric}
-            </p>
-          )}
-        </div>
-
-        {/* Price row */}
-        <div className="mt-auto flex flex-wrap items-end justify-between gap-x-2 gap-y-0.5 border-t border-dashed border-amber-300/80 pt-2.5 sm:pt-3">
-          <div className="flex flex-wrap items-baseline gap-x-2">
-            <span className="text-lg font-bold leading-none text-rose-900 sm:text-xl">
-              {formatINR(finalPrice)}
-            </span>
-            {off > 0 && (
-              <span className="text-xs text-[#8a6d73] line-through sm:text-sm">
-                {formatINR(suit.price)}
-              </span>
-            )}
+              <X className="size-5" aria-hidden="true" />
+            </button>
           </div>
-          {off > 0 && (
-            <span className="text-[10px] font-bold text-emerald-700 sm:text-xs">
-              Save {formatINR(suit.price - finalPrice)}
-            </span>
+
+          {state === "done" ? (
+            <div role="status" className="mt-5 space-y-4 text-center">
+              <CheckCircle2 className="mx-auto size-14 text-emerald-600" aria-hidden="true" />
+              <p className="text-sm leading-relaxed text-[#5c3d44]">
+                Thank you! Uma Joshi will call you on <strong>{"+91 " + phone}</strong> to
+                confirm the price and arrange payment. No online payment is needed.
+              </p>
+              <Button
+                type="button"
+                onClick={close}
+                className="h-11 rounded-full bg-rose-900 px-6 text-sm font-semibold text-amber-50 hover:bg-rose-800"
+              >
+                Done
+              </Button>
+            </div>
+          ) : (
+            <form onSubmit={submit} noValidate className="mt-5 space-y-4">
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor={`${uid}-name`} className="text-sm font-semibold text-rose-950">
+                  Your Name <span className="text-rose-700" aria-hidden="true">*</span>
+                </label>
+                <Input
+                  id={`${uid}-name`}
+                  type="text"
+                  autoComplete="name"
+                  placeholder="e.g. Ananya Sharma"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  aria-invalid={attempted && !nameOk}
+                  className={fieldClass}
+                />
+                {attempted && !nameOk && (
+                  <p className="flex items-center gap-1.5 text-xs font-medium text-red-700">
+                    <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
+                    Please enter your name (at least 2 characters).
+                  </p>
+                )}
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor={`${uid}-phone`} className="text-sm font-semibold text-rose-950">
+                  Phone Number <span className="text-rose-700" aria-hidden="true">*</span>
+                </label>
+                <Input
+                  id={`${uid}-phone`}
+                  type="tel"
+                  inputMode="numeric"
+                  maxLength={10}
+                  autoComplete="tel-national"
+                  placeholder="9876543210"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                  aria-invalid={attempted && !phoneOk}
+                  className={fieldClass}
+                />
+                {attempted && !phoneOk && (
+                  <p className="flex items-center gap-1.5 text-xs font-medium text-red-700">
+                    <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
+                    Enter a valid 10-digit mobile number.
+                  </p>
+                )}
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor={`${uid}-note`} className="text-sm font-semibold text-rose-950">
+                  Note <span className="font-normal text-[#6b4c53]">(Optional)</span>
+                </label>
+                <textarea
+                  id={`${uid}-note`}
+                  rows={2}
+                  maxLength={500}
+                  placeholder="Anything we should know?"
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  className="w-full rounded-xl border border-amber-300 bg-white p-3.5 text-base text-rose-950 placeholder:text-[#9c7f85] outline-none transition-colors focus-visible:border-rose-900 focus-visible:ring-3 focus-visible:ring-rose-900/20"
+                />
+              </div>
+
+              <Button
+                type="submit"
+                disabled={state === "loading"}
+                className="min-h-12 w-full rounded-full bg-rose-900 text-base font-semibold text-amber-50 shadow-lg shadow-rose-950/20 hover:bg-rose-800"
+              >
+                {state === "loading" ? (
+                  <>
+                    <Loader2 className="mr-2 size-4 animate-spin" aria-hidden="true" />
+                    Sending…
+                  </>
+                ) : (
+                  "Send Request"
+                )}
+              </Button>
+
+              {state === "error" && (
+                <div
+                  role="alert"
+                  className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
+                >
+                  <AlertCircle className="size-4 shrink-0" aria-hidden="true" />
+                  <span>{message}</span>
+                </div>
+              )}
+            </form>
           )}
         </div>
-
-        {/* Actions */}
-        <div className="flex items-stretch gap-1.5 sm:gap-2">
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-emerald-600 px-3 text-xs font-semibold text-white shadow-sm shadow-emerald-900/20 transition hover:bg-emerald-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 active:translate-y-px sm:min-h-11 sm:text-sm"
-          >
-            <WhatsAppIcon className="size-4" />
-            Buy Now
-          </a>
-          <Link
-            href={detailHref}
-            aria-label={`Details for ${suit.name}`}
-            className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1 rounded-full border border-rose-900/70 bg-white px-3 text-xs font-semibold text-rose-900 transition hover:bg-rose-900 hover:text-amber-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-900 active:translate-y-px sm:min-h-11 sm:px-4 sm:text-sm"
-          >
-            <span className="hidden min-[400px]:inline">Details</span>
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
-    </article>
+      </dialog>
+    </>
   );
 }
