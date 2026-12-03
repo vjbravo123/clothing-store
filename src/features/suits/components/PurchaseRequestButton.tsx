@@ -93,6 +93,7 @@ export default function PurchaseRequestButton({
         type="button"
         onClick={open}
         disabled={disabled}
+<<<<<<< HEAD
         className={
           compact
             ? "inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full border-2 border-rose-900 bg-white px-3 text-sm font-semibold text-rose-900 transition-all active:bg-rose-900 active:text-amber-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-900 disabled:cursor-not-allowed disabled:opacity-50"
@@ -101,20 +102,38 @@ export default function PurchaseRequestButton({
       >
         <ShoppingBag className={compact ? "size-4" : "size-5"} aria-hidden="true" />
         {compact ? "Request" : "Request to Purchase"}
+=======
+        className="inline-flex min-h-13 w-full items-center justify-center gap-2.5 rounded-full border-2 border-rose-900 bg-white px-7 py-3 text-base font-semibold text-rose-900 transition-all hover:bg-rose-900 hover:text-amber-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-900 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        <ShoppingBag className="size-5" aria-hidden="true" />
+        Request to Purchase
+>>>>>>> 25b4a25cc661cbf61680ffd68dd25d1635eed015
       </button>
 
       <dialog
         ref={dialogRef}
+<<<<<<< HEAD
         aria-labelledby={`${uid}-title`}
         onClick={(e) => {
           if (e.target === dialogRef.current) close();
         }}
         className="m-auto max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-md overflow-y-auto rounded-3xl border border-amber-200 bg-[#fffdf7] p-0 shadow-2xl backdrop:bg-rose-950/50"
+=======
+        aria-labelledby="purchase-title"
+        onClick={(e) => {
+          if (e.target === dialogRef.current) close();
+        }}
+        className="m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl border border-amber-200 bg-[#fffdf7] p-0 shadow-2xl backdrop:bg-rose-950/50"
+>>>>>>> 25b4a25cc661cbf61680ffd68dd25d1635eed015
       >
         <div className="p-5 sm:p-7">
           <div className="flex items-start justify-between gap-3">
             <div>
+<<<<<<< HEAD
               <h2 id={`${uid}-title`} className="font-display text-2xl font-bold text-rose-950">
+=======
+              <h2 id="purchase-title" className="font-display text-2xl font-bold text-rose-950">
+>>>>>>> 25b4a25cc661cbf61680ffd68dd25d1635eed015
                 {state === "done" ? "Request Sent!" : "Request to Purchase"}
               </h2>
               {state !== "done" && (
@@ -152,11 +171,19 @@ export default function PurchaseRequestButton({
           ) : (
             <form onSubmit={submit} noValidate className="mt-5 space-y-4">
               <div className="flex flex-col gap-1.5">
+<<<<<<< HEAD
                 <label htmlFor={`${uid}-name`} className="text-sm font-semibold text-rose-950">
                   Your Name <span className="text-rose-700" aria-hidden="true">*</span>
                 </label>
                 <Input
                   id={`${uid}-name`}
+=======
+                <label htmlFor="pr-name" className="text-sm font-semibold text-rose-950">
+                  Your Name <span className="text-rose-700" aria-hidden="true">*</span>
+                </label>
+                <Input
+                  id="pr-name"
+>>>>>>> 25b4a25cc661cbf61680ffd68dd25d1635eed015
                   type="text"
                   autoComplete="name"
                   placeholder="e.g. Ananya Sharma"
@@ -174,11 +201,19 @@ export default function PurchaseRequestButton({
               </div>
 
               <div className="flex flex-col gap-1.5">
+<<<<<<< HEAD
                 <label htmlFor={`${uid}-phone`} className="text-sm font-semibold text-rose-950">
                   Phone Number <span className="text-rose-700" aria-hidden="true">*</span>
                 </label>
                 <Input
                   id={`${uid}-phone`}
+=======
+                <label htmlFor="pr-phone" className="text-sm font-semibold text-rose-950">
+                  Phone Number <span className="text-rose-700" aria-hidden="true">*</span>
+                </label>
+                <Input
+                  id="pr-phone"
+>>>>>>> 25b4a25cc661cbf61680ffd68dd25d1635eed015
                   type="tel"
                   inputMode="numeric"
                   maxLength={10}
@@ -198,11 +233,19 @@ export default function PurchaseRequestButton({
               </div>
 
               <div className="flex flex-col gap-1.5">
+<<<<<<< HEAD
                 <label htmlFor={`${uid}-note`} className="text-sm font-semibold text-rose-950">
                   Note <span className="font-normal text-[#6b4c53]">(Optional)</span>
                 </label>
                 <textarea
                   id={`${uid}-note`}
+=======
+                <label htmlFor="pr-note" className="text-sm font-semibold text-rose-950">
+                  Note <span className="font-normal text-[#6b4c53]">(Optional)</span>
+                </label>
+                <textarea
+                  id="pr-note"
+>>>>>>> 25b4a25cc661cbf61680ffd68dd25d1635eed015
                   rows={2}
                   maxLength={500}
                   placeholder="Anything we should know?"
