@@ -1,201 +1,42 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
-import HeroSvg from "@/components/svg/HeroSvg";
-import Petals from "@/components/svg/Petals";
+import BookingForm from "@/features/booking/components/BookingForm";
 import ThreadDivider from "@/components/svg/ThreadDivider";
-import Services from "@/components/sections/Services";
-import SuitGrid from "@/features/suits/components/SuitGrid";
-import { SITE_CONFIG } from "@/lib/siteConfig";
-import {
-  CalendarHeart,
-  MapPin,
-  ShieldCheck,
-  Sparkles,
-  Truck,
-} from "lucide-react";
+import { SITE_CONFIG, buildOgImages, getOgImageUrl } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
-  title:
-    "Silai Studio by Uma Joshi – Indian Suits & Ladies Tailor in Sahibabad, Ghaziabad",
+  title: "Book Ladies Tailor Appointment",
   description:
-    "Buy handpicked Anarkali, Patiala, Sharara & Straight suits or book custom ladies' stitching, bridal blouses & alterations with Uma Joshi in Lajpat Nagar, Sahibabad, Ghaziabad (UP 201005).",
-  alternates: { canonical: "/" },
+    "Book custom Indian suit stitching, bridal blouse tailoring, or express alterations with master tailor Uma Joshi in Lajpat Nagar, Sahibabad, Ghaziabad.",
+  alternates: { canonical: "/book" },
+  openGraph: {
+    title: "Book Tailor Appointment | Silai Studio by Uma Joshi",
+    description:
+      "Schedule custom ladies' suit stitching, bridal blouse fitting, or alterations with Uma Joshi in Sahibabad, Ghaziabad.",
+    url: `${SITE_CONFIG.siteUrl}/book`,
+    siteName: SITE_CONFIG.fullBrandName,
+    locale: "en_IN",
+    type: "website",
+    images: buildOgImages(),
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Book Tailor Appointment | Silai Studio by Uma Joshi",
+    description:
+      "Schedule custom ladies' suit stitching, bridal blouse fitting, or alterations with Uma Joshi in Sahibabad, Ghaziabad.",
+    images: [{ url: getOgImageUrl(), alt: SITE_CONFIG.ogImage.alt }],
+  },
 };
 
-const FAQ_ITEMS = [
-  {
-    q: "Where is Silai Studio by Uma Joshi located?",
-    a: "Our boutique and tailoring studio is located in Lajpat Nagar, Sahibabad, Ghaziabad, Uttar Pradesh (PIN 201005), convenient for customers from Rajendra Nagar, Shalimar Garden, Vaishali, and Indirapuram.",
-  },
-  {
-    q: "How can I buy an Indian suit from the collection?",
-    a: "Browse our Anarkali, Patiala, Straight, and Sharara suits, open any suit for full fabric and pricing details, and tap 'Buy Now on WhatsApp' to order directly on +91 89201 27324.",
-  },
-  {
-    q: "What ladies' tailoring services does Uma Joshi offer?",
-    a: "With 20+ years of experience, Uma Joshi specializes in fresh suit stitching from your fabric, bridal blouse & lehenga choli fitting, custom Anarkali/Sharara designs, dupatta gota-patti finishing, and express alterations.",
-  },
-  {
-    q: "Do I need an appointment for measurements or alterations?",
-    a: "You can book a slot online on our Book Tailor page or call/WhatsApp +91 89201 27324. We are open Tuesday to Sunday from 10:30 AM to 8:00 PM.",
-  },
-];
-
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ_ITEMS.map((item) => ({
-    "@type": "Question",
-    name: item.q,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: item.a,
-    },
-  })),
-};
-
-export default function Home() {
+export default function BookPage() {
   return (
-    <main className="overflow-x-clip">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-
-      {/* Festive Handcrafted Boutique Hero */}
-      <section className="boutique-hero-bg relative overflow-hidden px-4 pb-8 pt-8 text-center sm:px-6 sm:pb-14 sm:pt-14">
-        <Petals />
-
-        <div className="relative mx-auto max-w-4xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-white/85 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-rose-900 shadow-sm backdrop-blur-sm sm:gap-2 sm:px-4 sm:py-1.5 sm:text-xs sm:tracking-[0.18em]">
-            <Sparkles className="size-3.5 shrink-0 text-amber-500" aria-hidden="true" />
-            By Master Tailor Uma Joshi · Sahibabad, Ghaziabad
-          </span>
-
-          <h1 className="font-display mt-4 text-3xl font-bold leading-[1.08] tracking-tight text-rose-950 min-[380px]:text-4xl sm:mt-5 sm:text-5xl md:text-6xl">
-            Handpicked Indian Suits,{" "}
-            <span className="italic text-rose-800">Tailored to Your Grace</span>
-          </h1>
-
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#5c3d44] sm:mt-4 sm:text-lg">
-            Shop festive Anarkalis, pleated Patialas, Shararas, and Banarasi
-            suits directly on WhatsApp, or book bespoke ladies&apos; tailoring
-            with <strong className="font-semibold text-rose-950">Uma Joshi</strong>{" "}
-            in Lajpat Nagar, Sahibabad (201005).
-          </p>
-
-          <div className="mt-6 flex flex-col items-stretch justify-center gap-3 min-[420px]:flex-row min-[420px]:items-center sm:mt-7 sm:gap-3.5">
-            <Link
-              href="#collection"
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-rose-900 px-7 py-3 text-sm font-semibold text-amber-50 shadow-lg shadow-rose-950/20 transition-all hover:bg-rose-800 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-900 active:translate-y-px"
-            >
-              Explore Suit Collection
-            </Link>
-            <Link
-              href="/book"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-amber-400 bg-amber-100/90 px-7 py-3 text-sm font-semibold text-rose-950 shadow-sm transition-all hover:border-amber-500 hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-900 active:translate-y-px"
-            >
-              <CalendarHeart className="size-4 text-rose-900" aria-hidden="true" />
-              Book Tailor Appointment
-            </Link>
-          </div>
-
-          {/* Mobile-Friendly Trust Strip */}
-          <div className="mx-auto mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-[#5c3d44]">
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="size-3.5 text-emerald-700" aria-hidden="true" />
-              20+ Years Experience
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Truck className="size-3.5 text-rose-800" aria-hidden="true" />
-              Direct WhatsApp Order
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="size-3.5 text-amber-600" aria-hidden="true" />
-              Lajpat Nagar, Sahibabad
-            </span>
-          </div>
-
-          <div className="mt-6 sm:mt-8">
-            <HeroSvg />
-          </div>
-        </div>
-      </section>
-
+    <main className="px-4 py-12">
+      <h1 className="text-center text-3xl font-bold text-rose-900">Book a Tailor</h1>
+      <p className="text-center text-gray-600">Pick a service, choose a date, and we will call you to confirm.</p>
       <ThreadDivider />
-      <SuitGrid />
-      <ThreadDivider />
-      <Services />
-
-      {/* Local Boutique SEO Heritage & FAQ Section */}
-      <section
-        aria-labelledby="boutique-story-heading"
-        className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16"
-      >
-        <div className="grid gap-8 rounded-3xl border border-amber-200/90 bg-[#fffdf7] p-6 shadow-sm sm:p-10 lg:grid-cols-[1.05fr_1fr]">
-          <div className="space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose-700">
-              Trusted Local Boutique · PIN 201005
-            </p>
-            <h2
-              id="boutique-story-heading"
-              className="font-display text-3xl font-bold text-rose-950 sm:text-4xl"
-            >
-              Bespoke Ladies&apos; Tailoring &amp; Ethnic Suits in Sahibabad
-            </h2>
-            <p className="text-sm leading-relaxed text-[#5c3d44] sm:text-base">
-              Founded by master tailor{" "}
-              <strong className="font-semibold text-rose-950">
-                {SITE_CONFIG.tailorName}
-              </strong>
-              , Silai Studio brings two decades of personal fitting expertise and
-              curated festive Indian suits to families across{" "}
-              {SITE_CONFIG.address.full}. From wedding Anarkalis and bridal
-              blouses to everyday cotton Patialas, every garment is handled with
-              precision, clean inner finishing, and warm family care.
-            </p>
-            <div className="flex flex-wrap gap-2 pt-1">
-              {SITE_CONFIG.areasServed.map((area) => (
-                <span
-                  key={area}
-                  className="rounded-full border border-amber-200 bg-amber-50/90 px-3 py-1 text-xs font-medium text-rose-900"
-                >
-                  {area}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-3">
-            <h3 className="font-display text-2xl font-bold text-rose-950">
-              Frequently Asked Questions
-            </h3>
-            <div className="space-y-2.5">
-              {FAQ_ITEMS.map((item) => (
-                <details
-                  key={item.q}
-                  className="group rounded-2xl border border-amber-200/80 bg-white px-4 py-3 text-sm"
-                >
-                  <summary className="cursor-pointer list-none font-semibold text-rose-950 marker:hidden">
-                    <span className="flex items-center justify-between gap-2">
-                      {item.q}
-                      <span
-                        className="text-rose-700 transition-transform group-open:rotate-45"
-                        aria-hidden="true"
-                      >
-                        +
-                      </span>
-                    </span>
-                  </summary>
-                  <p className="mt-2 text-xs leading-relaxed text-[#5c3d44] sm:text-sm">
-                    {item.a}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <Suspense fallback={<div className="mx-auto mt-8 h-96 max-w-xl animate-pulse rounded-3xl bg-amber-50" aria-hidden="true" />}>
+        <BookingForm />
+      </Suspense>
     </main>
   );
 }
