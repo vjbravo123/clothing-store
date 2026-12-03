@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import BookingForm from "@/features/booking/components/BookingForm";
 import ThreadDivider from "@/components/svg/ThreadDivider";
@@ -33,7 +34,9 @@ export default function BookPage() {
       <h1 className="text-center text-3xl font-bold text-rose-900">Book a Tailor</h1>
       <p className="text-center text-gray-600">Pick a service, choose a date, and we will call you to confirm.</p>
       <ThreadDivider />
-      <BookingForm />
+      <Suspense fallback={<div className="mx-auto mt-8 h-96 max-w-xl animate-pulse rounded-3xl bg-amber-50" aria-hidden="true" />}>
+        <BookingForm />
+      </Suspense>
     </main>
   );
 }
