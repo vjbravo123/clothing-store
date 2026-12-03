@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import WhatsAppIcon from "@/components/svg/WhatsAppIcon";
 import { buildSuitOrderWhatsAppUrl, formatINR } from "@/lib/whatsapp";
 import type { Suit } from "../suitsSlice";
-import { Eye, Sparkles } from "lucide-react";
+import { Eye, Images, Sparkles } from "lucide-react";
 
 export default function SuitCard({
   suit,
@@ -21,6 +21,8 @@ export default function SuitCard({
   const finalPrice = suit.discountPrice ?? suit.price;
   const detailHref = `/suits/${suit._id}`;
   const whatsappUrl = buildSuitOrderWhatsAppUrl(suit);
+  const photos = Array.from(new Set((suit.images ?? []).filter(Boolean)));
+  const secondImage = photos.find((u) => u !== suit.image);
 
   return (
     <Card className="group relative flex flex-col overflow-hidden rounded-2xl border border-amber-200/90 bg-[#fffdf7] py-0 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-amber-300 hover:shadow-xl hover:shadow-rose-950/10">
@@ -45,10 +47,30 @@ export default function SuitCard({
               width={400}
               height={460}
               unoptimized
-              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+              className={`h-full w-full object-cover transition-all duration-500 ease-out group-hover:scale-105 ${
+                secondImage ? "md:group-hover:opacity-0" : ""
+              }`}
+            />
+          )}
+          {secondImage && (
+            <Image
+              src={secondImage}
+              alt=""
+              aria-hidden="true"
+              width={400}
+              height={460}
+              unoptimized
+              className="absolute inset-0 hidden h-full w-full object-cover opacity-0 transition-all duration-500 ease-out group-hover:scale-105 md:block md:group-hover:opacity-100"
             />
           )}
         </Link>
+
+        {photos.length > 1 && (
+          <span className="pointer-events-none absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-rose-950/75 px-2 py-0.5 text-[10px] font-semibold text-amber-50 backdrop-blur-sm sm:bottom-3 sm:left-3 sm:text-[11px]">
+            <Images className="size-3" aria-hidden="true" />
+            {photos.length}
+          </span>
+        )}
 
         {/* Quick View Action (Desktop hover + Mobile compact button) */}
         {onQuickView && (

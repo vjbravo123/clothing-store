@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import mongoose from "mongoose";
 import type { Metadata } from "next";
@@ -10,6 +9,7 @@ import { buildSuitOrderWhatsAppUrl, formatINR } from "@/lib/whatsapp";
 import WhatsAppIcon from "@/components/svg/WhatsAppIcon";
 import SuitPurchaseActions from "@/features/suits/components/SuitPurchaseActions";
 import SuitCard from "@/features/suits/components/SuitCard";
+import SuitGallery from "@/features/suits/components/SuitGallery";
 import ThreadDivider from "@/components/svg/ThreadDivider";
 import { ArrowLeft, CheckCircle2, Scissors, Sparkles } from "lucide-react";
 
@@ -20,6 +20,7 @@ type SuitDoc = {
   fabric?: string;
   description?: string;
   image?: string;
+  images?: string[];
   price: number;
   discountPrice?: number;
   inStock?: boolean;
@@ -38,6 +39,7 @@ async function getSuitAndRelated(id: string) {
     fabric: doc.fabric,
     description: doc.description,
     image: doc.image,
+    images: doc.images,
     price: doc.price,
     discountPrice: doc.discountPrice,
     inStock: doc.inStock,
@@ -57,6 +59,7 @@ async function getSuitAndRelated(id: string) {
     fabric: r.fabric,
     description: r.description,
     image: r.image,
+    images: r.images,
     price: r.price,
     discountPrice: r.discountPrice,
     inStock: r.inStock,
@@ -106,6 +109,10 @@ export default async function SuitDetailsPage({
     ? Math.round(100 - (suit.discountPrice / suit.price) * 100)
     : 0;
   const finalPrice = suit.discountPrice ?? suit.price;
+  // Gallery: `images` if present, else the single `image`; de-duplicated.
+  const gallery = Array.from(
+    new Set((suit.images?.length ? suit.images : [suit.image]).filter(Boolean) as string[])
+  );
 
   const productJsonLd = {
     "@context": "https://schema.org",
@@ -116,7 +123,9 @@ export default async function SuitDetailsPage({
     description:
       suit.description ||
       `Handpicked ${suit.category} Indian suit available at Silai Studio by Uma Joshi, Sahibabad.`,
-    image: suit.image ? [`${SITE_CONFIG.siteUrl}${suit.image}`] : undefined,
+    image: gallery.length
+      ? gallery.map((u) => (u.startsWith("http") ? u : `${SITE_CONFIG.siteUrl}${u}`))
+      : undefined,
     brand: {
       "@type": "Brand",
       name: SITE_CONFIG.fullBrandName,
@@ -166,17 +175,7 @@ export default async function SuitDetailsPage({
               </span>
             )}
 
-            {suit.image && (
-              <Image
-                src={suit.image}
-                alt={suit.name}
-                width={500}
-                height={575}
-                priority
-                unoptimized
-                className="h-auto max-h-[32rem] w-full max-w-md rounded-2xl object-contain drop-shadow-md"
-              />
-            )}
+            <SuitGallery images={gallery} alt={suit.name} />
           </div>
 
           {/* Product Details & Purchase CTA */}

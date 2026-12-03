@@ -4,6 +4,7 @@ import { useState } from "react";
 import WhatsAppIcon from "@/components/svg/WhatsAppIcon";
 import { buildSuitOrderWhatsAppUrl } from "@/lib/whatsapp";
 import type { Suit } from "../suitsSlice";
+import PurchaseRequestButton from "./PurchaseRequestButton";
 import { ShieldCheck, Sparkles, Truck } from "lucide-react";
 
 const PURCHASE_OPTIONS = [
@@ -19,7 +20,7 @@ export default function SuitPurchaseActions({
 }: {
   suit: Pick<
     Suit,
-    "name" | "category" | "fabric" | "price" | "discountPrice" | "inStock"
+    "_id" | "name" | "category" | "fabric" | "price" | "discountPrice" | "inStock"
   >;
 }) {
   const [selectedOption, setSelectedOption] = useState(PURCHASE_OPTIONS[0]);
@@ -69,6 +70,15 @@ export default function SuitPurchaseActions({
         <p className="text-center text-xs text-[#6b4c53]">
           Instant order confirmation &amp; payment details via WhatsApp (
           +91 89201 27324 )
+        </p>
+        <PurchaseRequestButton
+          suitId={suit._id}
+          suitName={suit.name}
+          option={selectedOption}
+        />
+        <p className="text-center text-xs text-[#6b4c53]">
+          Share your details and we&apos;ll call you to confirm the price. Pay
+          in person — no online payment.
         </p>
       </div>
 
