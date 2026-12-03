@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import type { RootState } from "@/store/store";
-export type Suit = { _id: string; name: string; category: string; fabric?: string; description?: string; image?: string; price: number; discountPrice?: number; inStock?: boolean };
+export type Suit = { _id: string; name: string; category: string; fabric?: string; description?: string; image?: string; images?: string[]; price: number; discountPrice?: number; inStock?: boolean };
 export type SortKey = "default" | "low" | "high" | "discount";
 export const fetchSuits = createAsyncThunk("suits/fetch", async () => {
   const r = await fetch("/api/suits");

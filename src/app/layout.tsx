@@ -5,7 +5,7 @@ import StoreProvider from "@/store/StoreProvider";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BoutiquePreloader from "@/components/layout/BoutiquePreloader";
-import { SITE_CONFIG } from "@/lib/siteConfig";
+import { SITE_CONFIG, buildOgImages, getOgImageUrl } from "@/lib/siteConfig";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -27,6 +27,9 @@ export const viewport: Viewport = {
   initialScale: 1,
   themeColor: "#9f1239",
 };
+
+const ogImageUrl = getOgImageUrl();
+const defaultOgImages = buildOgImages();
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
@@ -64,17 +67,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "/",
+    url: SITE_CONFIG.siteUrl,
     siteName: SITE_CONFIG.fullBrandName,
     title:
       "Silai Studio by Uma Joshi – Indian Suits & Ladies Tailor in Sahibabad, Ghaziabad",
     description: SITE_CONFIG.description,
+    images: defaultOgImages,
   },
   twitter: {
     card: "summary_large_image",
     title:
       "Silai Studio by Uma Joshi – Indian Suits & Ladies Tailor in Sahibabad",
     description: SITE_CONFIG.description,
+    images: [
+      {
+        url: ogImageUrl,
+        alt: SITE_CONFIG.ogImage.alt,
+      },
+    ],
   },
   robots: {
     index: true,
@@ -96,6 +106,7 @@ const localBusinessJsonLd = {
   alternateName: SITE_CONFIG.brandName,
   description: SITE_CONFIG.description,
   url: SITE_CONFIG.siteUrl,
+  image: ogImageUrl,
   telephone: `+${SITE_CONFIG.whatsappNumber}`,
   priceRange: "₹₹",
   founder: {

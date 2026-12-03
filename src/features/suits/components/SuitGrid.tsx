@@ -24,9 +24,11 @@ export default function SuitGrid() {
   const [selectedSuit, setSelectedSuit] = useState<Suit | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
+  // Fetch once per session: coming back from a suit page reuses the cached list
+  // (and the selected category/sort) instead of reloading it.
   useEffect(() => {
-    d(fetchSuits());
-  }, [d]);
+    if (status === "idle") d(fetchSuits());
+  }, [d, status]);
 
   const openQuickView = (suit: Suit) => {
     setSelectedSuit(suit);
@@ -128,14 +130,14 @@ export default function SuitGrid() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-3 px-3.5 pb-12 min-[350px]:grid-cols-2 sm:gap-6 sm:px-6 sm:pb-14 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 px-3 pb-12 sm:gap-5 sm:px-6 sm:pb-14 md:grid-cols-3 xl:grid-cols-4">
         {status === "loading" || status === "idle"
           ? Array.from({ length: 8 }).map((_, i) => (
               <div
                 key={i}
                 className="flex flex-col overflow-hidden rounded-2xl border border-amber-200/70 bg-white/70"
               >
-                <div className="aspect-[4/4.3] animate-pulse bg-amber-100/80" />
+                <div className="aspect-[4/5] animate-pulse bg-amber-100/80" />
                 <div className="space-y-2.5 p-3 sm:space-y-3 sm:p-4">
                   <div className="h-3 w-16 animate-pulse rounded bg-amber-100" />
                   <div className="h-4 w-4/5 animate-pulse rounded bg-amber-100 sm:h-5" />
