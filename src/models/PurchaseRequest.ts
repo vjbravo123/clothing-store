@@ -40,6 +40,12 @@ const PurchaseRequestSchema = new Schema(
     adminNote: String,
     adminSeen: { type: Boolean, default: false }, // false => shows as a new notification
     reviewedAt: Date,
+
+    // WhatsApp message sent to the customer when the admin approves (written by the admin site)
+    whatsappStatus: { type: String, enum: ["none", "sent", "failed"], default: "none" },
+    whatsappMessageId: String,
+    whatsappError: String,
+    whatsappSentAt: Date,
   },
   { timestamps: true }
 );

@@ -139,7 +139,8 @@ export default function PurchaseRequestButton({
               <CheckCircle2 className="mx-auto size-14 text-emerald-600" aria-hidden="true" />
               <p className="text-sm leading-relaxed text-[#5c3d44]">
                 Thank you! Uma Joshi will call you on <strong>{"+91 " + phone}</strong> to
-                confirm the price and arrange payment. No online payment is needed.
+                confirm the price and arrange payment. No online payment is needed. Once your
+                request is approved you will also get a confirmation on WhatsApp.
               </p>
               <Button
                 type="button"
