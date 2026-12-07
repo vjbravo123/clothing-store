@@ -30,6 +30,7 @@ export default function PurchaseRequestButton({
   const [state, setState] = useState<"idle" | "loading" | "done" | "error">("idle");
   const [message, setMessage] = useState("");
   const [attempted, setAttempted] = useState(false);
+  const [whatsappSent, setWhatsappSent] = useState(false);
 
   const nameOk = name.trim().length >= 2;
   const phoneOk = /^\d{10}$/.test(phone);
@@ -38,6 +39,7 @@ export default function PurchaseRequestButton({
     setState("idle");
     setMessage("");
     setAttempted(false);
+    setWhatsappSent(false);
     document.body.style.overflow = "hidden";
     dialogRef.current?.showModal();
   };
@@ -80,6 +82,7 @@ export default function PurchaseRequestButton({
         setState("error");
         return;
       }
+      setWhatsappSent(data?.whatsappSent === true);
       setState("done");
     } catch {
       setMessage("Network error. Please try again.");
@@ -138,8 +141,15 @@ export default function PurchaseRequestButton({
             <div role="status" className="mt-5 space-y-4 text-center">
               <CheckCircle2 className="mx-auto size-14 text-emerald-600" aria-hidden="true" />
               <p className="text-sm leading-relaxed text-[#5c3d44]">
-                Thank you! Uma Joshi will call you on <strong>{"+91 " + phone}</strong> to
-                confirm the price and arrange payment. No online payment is needed.
+                Thank you! Your request for <strong>{suitName}</strong> has been sent.
+                {whatsappSent ? (
+                  <> We have also sent you a confirmation on WhatsApp on <strong>{"+91 " + phone}</strong>.</>
+                ) : (
+                  <> We could not send a WhatsApp confirmation right now, but your request is saved.</>
+                )}{" "}
+                Uma Joshi will call you on <strong>{"+91 " + phone}</strong> to confirm the
+                price and arrange payment. No online payment is needed. Once your request is
+                approved you will get another message on WhatsApp.
               </p>
               <Button
                 type="button"
