@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import { connectDB } from "@/lib/db";
 import Suit from "@/models/Suit";
 import PurchaseRequest from "@/models/PurchaseRequest";
+import { sendRequestReceivedMessage } from "@/lib/whatsappNotify";
 
 const clean = (v: unknown, max = 500) =>
   typeof v === "string" ? v.trim().slice(0, max) : "";
@@ -59,7 +60,38 @@ export async function POST(req: Request) {
       customerNote,
     });
 
-    return NextResponse.json({ ok: true, id: String(created._id) }, { status: 201 });
+    // Let the customer know on WhatsApp that their request went through.
+    // A WhatsApp failure must never fail the request itself - it is already saved.
+    let whatsappSent = false;
+    try {
+      const wa = await sendRequestReceivedMessage({
+        customerName,
+        customerPhone,
+        suitName: suit.name,
+        option: option || undefined,
+        price: suit.discountPrice ?? suit.price,
+      });
+      whatsappSent = wa.ok;
+      await PurchaseRequest.findByIdAndUpdate(
+        created._id,
+        wa.ok
+          ? {
+              $set: {
+                ackStatus: "sent",
+                ackMessageId: wa.messageId,
+                ackSentAt: new Date(),
+              },
+            }
+          : { $set: { ackStatus: "failed", ackError: wa.error } }
+      );
+    } catch (e) {
+      console.error("Request-received WhatsApp step failed:", e);
+    }
+
+    return NextResponse.json(
+      { ok: true, id: String(created._id), whatsappSent },
+      { status: 201 }
+    );
   } catch (error) {
     console.error("Purchase request failed:", error);
     return NextResponse.json(

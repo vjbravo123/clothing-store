@@ -40,6 +40,21 @@ const PurchaseRequestSchema = new Schema(
     adminNote: String,
     adminSeen: { type: Boolean, default: false }, // false => shows as a new notification
     reviewedAt: Date,
+
+    // WhatsApp "we received your request" message sent by the customer website.
+    // sent = accepted by Meta; delivered/read/failed are filled in by the admin webhook.
+    ackStatus: { type: String, enum: ["none", "sent", "delivered", "read", "failed"], default: "none" },
+    ackMessageId: String,
+    ackError: String,
+    ackErrorCode: Number,
+    ackSentAt: Date,
+    ackDeliveredAt: Date,
+
+    // WhatsApp message sent to the customer when the admin approves (written by the admin site)
+    whatsappStatus: { type: String, enum: ["none", "sent", "failed"], default: "none" },
+    whatsappMessageId: String,
+    whatsappError: String,
+    whatsappSentAt: Date,
   },
   { timestamps: true }
 );
