@@ -1,8 +1,8 @@
 "use client";
 
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { setField } from "../bookingSlice";
-import { SERVICES } from "../services";
+import { setField } from "@/features/booking/bookingSlice";
+import { SERVICES } from "@/features/booking/services";
 import ServiceIcon from "@/components/svg/ServiceIcon";
 import { CheckCircle2 } from "lucide-react";
 

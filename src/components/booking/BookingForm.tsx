@@ -5,8 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { setField, submitBooking, reset, Draft } from "../bookingSlice";
-import { SERVICES } from "../services";
+import { setField, submitBooking, reset, Draft } from "@/features/booking/bookingSlice";
+import { SERVICES } from "@/features/booking/services";
 import ServicePicker from "./ServicePicker";
 import { AlertCircle, CalendarCheck, Loader2, RotateCcw } from "lucide-react";
 
@@ -172,7 +172,7 @@ export default function BookingForm() {
       onSubmit={handleSubmit}
       noValidate
       aria-labelledby="booking-form-title"
-      className="mx-auto max-w-xl space-y-6 rounded-3xl border border-amber-200/90 bg-[#fffdf7] p-4 shadow-xl shadow-rose-950/10 sm:p-8"
+      className="mx-auto w-full max-w-xl space-y-6 rounded-3xl border border-amber-200/90 bg-[#fffdf9] p-4 shadow-lg shadow-rose-950/5 sm:p-7"
     >
       <div className="border-b border-amber-100 pb-4">
         <h2

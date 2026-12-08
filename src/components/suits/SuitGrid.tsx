@@ -10,7 +10,7 @@ import {
   setCategory,
   setSort,
   type Suit,
-} from "../suitsSlice";
+} from "@/features/suits/suitsSlice";
 import SuitCard from "./SuitCard";
 import CategoryFilter from "./CategoryFilter";
 import WhatsAppIcon from "@/components/svg/WhatsAppIcon";
@@ -94,7 +94,7 @@ export default function SuitGrid() {
     <section
       id="collection"
       aria-labelledby="collection-heading"
-      className="mx-auto max-w-7xl py-10"
+      className="mx-auto max-w-7xl scroll-mt-24 py-12 sm:py-16"
     >
       <div className="px-4 pb-6 text-center sm:px-6 sm:pb-8">
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-rose-700">
@@ -102,7 +102,7 @@ export default function SuitGrid() {
         </p>
         <h2
           id="collection-heading"
-          className="font-display mt-2 text-3xl font-bold text-rose-950 sm:text-4xl"
+          className="font-display mt-2 text-4xl font-semibold text-rose-950 sm:text-5xl"
         >
           Signature Indian Suits
         </h2>

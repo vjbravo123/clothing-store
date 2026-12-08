@@ -8,7 +8,7 @@ export default function Services() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="relative bg-gradient-to-b from-rose-50/90 via-amber-50/55 to-amber-50 px-4 py-12 sm:px-6 sm:py-16"
+      className="relative border-y border-amber-200/60 bg-gradient-to-b from-rose-50/90 via-amber-50/55 to-amber-50 px-4 py-14 sm:px-6 sm:py-20"
     >
       <div className="mx-auto max-w-6xl text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-rose-700">
@@ -16,7 +16,7 @@ export default function Services() {
         </p>
         <h2
           id="services-heading"
-          className="font-display mt-2 text-3xl font-bold text-rose-950 sm:text-4xl"
+          className="font-display mt-2 text-4xl font-semibold text-rose-950 sm:text-5xl"
         >
           Tailoring Services
         </h2>

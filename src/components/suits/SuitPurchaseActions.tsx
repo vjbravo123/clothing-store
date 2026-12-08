@@ -3,7 +3,7 @@
 import { useState } from "react";
 import WhatsAppIcon from "@/components/svg/WhatsAppIcon";
 import { buildSuitOrderWhatsAppUrl } from "@/lib/whatsapp";
-import type { Suit } from "../suitsSlice";
+import type { Suit } from "@/features/suits/suitsSlice";
 import PurchaseRequestButton from "./PurchaseRequestButton";
 import { ShieldCheck, Sparkles, Truck } from "lucide-react";
 

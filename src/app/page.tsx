@@ -4,7 +4,7 @@ import HeroSvg from "@/components/svg/HeroSvg";
 import Petals from "@/components/svg/Petals";
 import ThreadDivider from "@/components/svg/ThreadDivider";
 import Services from "@/components/sections/Services";
-import SuitGrid from "@/features/suits/components/SuitGrid";
+import SuitGrid from "@/components/suits/SuitGrid";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 import {
   CalendarHeart,
@@ -63,28 +63,29 @@ export default function Home() {
       />
 
       {/* Festive Handcrafted Boutique Hero */}
-      <section className="boutique-hero-bg relative overflow-hidden px-4 pb-8 pt-8 text-center sm:px-6 sm:pb-14 sm:pt-14">
+      <section className="boutique-hero-bg relative overflow-hidden border-b border-amber-200/70 px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
         <Petals />
 
-        <div className="relative mx-auto max-w-4xl">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-7 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10">
+          <div className="relative z-10 text-center lg:text-left">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-white/85 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-rose-900 shadow-sm backdrop-blur-sm sm:gap-2 sm:px-4 sm:py-1.5 sm:text-xs sm:tracking-[0.18em]">
             <Sparkles className="size-3.5 shrink-0 text-amber-500" aria-hidden="true" />
             By Master Tailor Uma Joshi · Sahibabad, Ghaziabad
           </span>
 
-          <h1 className="font-display mt-4 text-3xl font-bold leading-[1.08] tracking-tight text-rose-950 min-[380px]:text-4xl sm:mt-5 sm:text-5xl md:text-6xl">
+          <h1 className="font-display mt-5 text-4xl font-semibold leading-[1.02] tracking-tight text-rose-950 min-[380px]:text-5xl sm:text-6xl lg:text-7xl">
             Handpicked Indian Suits,{" "}
-            <span className="italic text-rose-800">Tailored to Your Grace</span>
+            <span className="italic text-rose-700">Tailored to Your Grace</span>
           </h1>
 
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#5c3d44] sm:mt-4 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#5c3d44] sm:text-base lg:mx-0 lg:text-lg">
             Shop festive Anarkalis, pleated Patialas, Shararas, and Banarasi
             suits directly on WhatsApp, or book bespoke ladies&apos; tailoring
             with <strong className="font-semibold text-rose-950">Uma Joshi</strong>{" "}
             in Lajpat Nagar, Sahibabad (201005).
           </p>
 
-          <div className="mt-6 flex flex-col items-stretch justify-center gap-3 min-[420px]:flex-row min-[420px]:items-center sm:mt-7 sm:gap-3.5">
+          <div className="mt-6 flex flex-col items-stretch justify-center gap-3 min-[420px]:flex-row min-[420px]:items-center lg:justify-start sm:mt-7 sm:gap-3.5">
             <Link
               href="#collection"
               className="inline-flex min-h-12 items-center justify-center rounded-full bg-rose-900 px-7 py-3 text-sm font-semibold text-amber-50 shadow-lg shadow-rose-950/20 transition-all hover:bg-rose-800 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-900 active:translate-y-px"
@@ -93,7 +94,7 @@ export default function Home() {
             </Link>
             <Link
               href="/book"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-amber-400 bg-amber-100/90 px-7 py-3 text-sm font-semibold text-rose-950 shadow-sm transition-all hover:border-amber-500 hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-900 active:translate-y-px"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-rose-200 bg-rose-50 px-7 py-3 text-sm font-semibold text-rose-950 shadow-sm transition-all hover:border-rose-400 hover:bg-rose-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-900 active:translate-y-px"
             >
               <CalendarHeart className="size-4 text-rose-900" aria-hidden="true" />
               Book Tailor Appointment
@@ -101,7 +102,7 @@ export default function Home() {
           </div>
 
           {/* Mobile-Friendly Trust Strip */}
-          <div className="mx-auto mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-[#5c3d44]">
+          <div className="mx-auto mt-7 flex max-w-xl flex-wrap items-center justify-center gap-x-5 gap-y-3 border-t border-amber-300/70 pt-5 text-xs font-medium text-[#5c3d44] lg:mx-0 lg:justify-start">
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck className="size-3.5 text-emerald-700" aria-hidden="true" />
               20+ Years Experience
@@ -116,8 +117,14 @@ export default function Home() {
             </span>
           </div>
 
-          <div className="mt-6 sm:mt-8">
+          </div>
+
+          <div className="relative isolate flex min-h-64 items-center justify-center overflow-hidden rounded-[2rem] border border-amber-300/70 bg-gradient-to-br from-rose-50 via-amber-50 to-emerald-50 p-2 shadow-[0_28px_70px_-36px_rgba(36,29,39,0.38)] sm:min-h-80 sm:p-5 lg:min-h-[28rem]">
+            <div aria-hidden="true" className="absolute inset-4 rounded-[1.6rem] border border-amber-400/50" />
             <HeroSvg />
+            <span className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-amber-300/80 bg-white/90 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-rose-900 shadow-sm backdrop-blur sm:bottom-6 sm:text-xs">
+              Crafted for your celebrations
+            </span>
           </div>
         </div>
       </section>

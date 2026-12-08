@@ -25,7 +25,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#9f1239",
+  themeColor: "#0d5752",
 };
 
 const ogImageUrl = getOgImageUrl();
@@ -152,9 +152,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${plusJakarta.variable} scroll-smooth`}
+      className={`${cormorant.variable} ${plusJakarta.variable}`}
     >
-      <body className="min-h-screen bg-amber-50 font-sans text-[#29161b] antialiased selection:bg-rose-900 selection:text-amber-100">
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-rose-900 selection:text-amber-50">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

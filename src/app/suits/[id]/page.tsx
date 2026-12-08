@@ -7,10 +7,10 @@ import Suit from "@/models/Suit";
 import { SITE_CONFIG, buildOgImages, getOgImageUrl } from "@/lib/siteConfig";
 import { buildSuitOrderWhatsAppUrl, formatINR } from "@/lib/whatsapp";
 import WhatsAppIcon from "@/components/svg/WhatsAppIcon";
-import PurchaseRequestButton from "@/features/suits/components/PurchaseRequestButton";
-import SuitPurchaseActions from "@/features/suits/components/SuitPurchaseActions";
-import SuitCard from "@/features/suits/components/SuitCard";
-import SuitGallery from "@/features/suits/components/SuitGallery";
+import PurchaseRequestButton from "@/components/suits/PurchaseRequestButton";
+import SuitPurchaseActions from "@/components/suits/SuitPurchaseActions";
+import SuitCard from "@/components/suits/SuitCard";
+import SuitGallery from "@/components/suits/SuitGallery";
 import ThreadDivider from "@/components/svg/ThreadDivider";
 import { ArrowLeft, CheckCircle2, Scissors, Sparkles } from "lucide-react";
 
@@ -159,7 +159,7 @@ export default async function SuitDetailsPage({
   };
 
   return (
-    <main className="boutique-hero-bg px-4 pb-36 pt-8 sm:px-6 sm:pt-10 lg:pb-14 lg:pt-14">
+    <main className="boutique-hero-bg min-h-[70vh] px-4 pb-36 pt-8 sm:px-6 sm:pt-10 lg:pb-16 lg:pt-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
@@ -177,7 +177,7 @@ export default async function SuitDetailsPage({
         </nav>
 
         {/* Main Product Card */}
-        <article className="grid overflow-hidden rounded-3xl border border-amber-200/90 bg-[#fffdf7] shadow-xl shadow-rose-950/10 lg:grid-cols-[1.05fr_1fr]">
+        <article className="grid overflow-hidden rounded-[2rem] border border-amber-200/90 bg-[#fffdf9] shadow-[0_30px_90px_-48px_rgba(36,29,39,0.4)] lg:grid-cols-[1.05fr_1fr]">
           {/* Suit Illustration Showcase */}
           <div className="relative flex items-center justify-center bg-gradient-to-b from-amber-50 to-rose-50/70 p-4 pt-14 sm:p-10">
             {off > 0 && (

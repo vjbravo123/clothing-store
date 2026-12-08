@@ -32,14 +32,14 @@ export default function HeroSvg() {
     <div className="relative mx-auto w-full max-w-3xl select-none">
       <svg
         viewBox="0 0 720 330"
-        className="h-auto w-full overflow-visible drop-shadow-[0_18px_36px_rgba(159,18,57,0.14)]"
+        className="h-auto w-full overflow-visible drop-shadow-[0_18px_36px_rgba(13,87,82,0.16)]"
         aria-hidden="true"
       >
         <defs>
           <linearGradient id="kurtaRich" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#be123c" />
-            <stop offset="52%" stopColor="#9f1239" />
-            <stop offset="100%" stopColor="#6b0724" />
+            <stop offset="0%" stopColor="#db5579" />
+            <stop offset="52%" stopColor="#a72f58" />
+            <stop offset="100%" stopColor="#6c2348" />
           </linearGradient>
 
           <linearGradient id="dupattaSheer" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -68,8 +68,8 @@ export default function HeroSvg() {
 
           <radialGradient id="mandalaGlow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#fbbf24" stopOpacity="0.34" />
-            <stop offset="65%" stopColor="#fb7185" stopOpacity="0.1" />
-            <stop offset="100%" stopColor="#fffbeb" stopOpacity="0" />
+            <stop offset="65%" stopColor="#db5579" stopOpacity="0.1" />
+            <stop offset="100%" stopColor="#fffaf2" stopOpacity="0" />
           </radialGradient>
 
           <pattern
@@ -102,7 +102,7 @@ export default function HeroSvg() {
           <circle
             r="120"
             fill="none"
-            stroke="#9f1239"
+            stroke="#0d5752"
             strokeWidth="1"
             strokeDasharray="2 8"
           />

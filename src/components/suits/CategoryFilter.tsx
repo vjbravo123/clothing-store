@@ -7,7 +7,7 @@ import {
   setCategory,
   setSort,
   SortKey,
-} from "../suitsSlice";
+} from "@/features/suits/suitsSlice";
 import { ArrowUpDown, Sparkles } from "lucide-react";
 
 export default function CategoryFilter() {

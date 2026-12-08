@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import WhatsAppIcon from "@/components/svg/WhatsAppIcon";
 import { buildSuitOrderWhatsAppUrl, formatINR } from "@/lib/whatsapp";
-import type { Suit } from "../suitsSlice";
+import type { Suit } from "@/features/suits/suitsSlice";
 import { ArrowUpRight, Eye, Images, Scissors } from "lucide-react";
 
 export default function SuitCard({
