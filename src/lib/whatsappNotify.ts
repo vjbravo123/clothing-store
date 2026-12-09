@@ -18,7 +18,7 @@ export function toWaNumber(phone: string) {
 
 const HINTS: Record<number, string> = {
   131047:
-    "The customer has not messaged you in the last 24 hours, so WhatsApp only allows an approved message template. Set WHATSAPP_REQUEST_TEMPLATE_NAME.",
+    "The customer has not messaged you in the last 24 hours, so WhatsApp only allows an approved message template. Check that the approved template named in WHATSAPP_REQUEST_TEMPLATE_NAME exists and is active.",
   131030:
     "This number is not in the allowed recipient list of your Meta app (test mode). Add it under API Setup → To, or move the app to production.",
   190: "The WhatsApp access token has expired or is invalid. Generate a new token and update WHATSAPP_ACCESS_TOKEN.",
@@ -67,6 +67,12 @@ async function post(payload: Record<string, unknown>): Promise<WaResult> {
 
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
+/** Approved Meta template (Utility) used for the "request received" message. */
+const DEFAULT_REQUEST_TEMPLATE = "request_received";
+
+/** Template variables must be single-line, with no tabs or runs of 4+ spaces, or Meta rejects the send. */
+const tplParam = (v: string) => v.replace(/\s+/g, " ").trim().slice(0, 200) || "-";
+
 export type RequestReceivedInfo = {
   customerName: string;
   customerPhone: string;
@@ -77,15 +83,17 @@ export type RequestReceivedInfo = {
 
 /**
  * Sent right after a customer submits "Request to Purchase".
- * - With WHATSAPP_REQUEST_TEMPLATE_NAME set, an approved template is used (required for
- *   customers who haven't messaged you in the last 24 hours). Body variables:
+ * - Sends the approved template `request_received` (override with WHATSAPP_REQUEST_TEMPLATE_NAME),
+ *   which is required for customers who haven't messaged you in the last 24 hours. Body variables:
  *   {{1}} customer name, {{2}} suit name (+ option), {{3}} listed price.
- * - Without it, a plain text message is sent (only delivered inside the 24h window).
+ * - If the template env var is explicitly set to "-", a plain text message is sent instead
+ *   (only delivered inside the 24h window).
  */
 export function sendRequestReceivedMessage(r: RequestReceivedInfo): Promise<WaResult> {
   const suit = r.option ? `${r.suitName} (${r.option})` : r.suitName;
   const to = toWaNumber(r.customerPhone);
-  const template = process.env.WHATSAPP_REQUEST_TEMPLATE_NAME?.trim();
+  const configured = process.env.WHATSAPP_REQUEST_TEMPLATE_NAME?.trim();
+  const template = configured === "-" ? "" : configured || DEFAULT_REQUEST_TEMPLATE;
 
   if (template) {
     return post({
@@ -99,7 +107,7 @@ export function sendRequestReceivedMessage(r: RequestReceivedInfo): Promise<WaRe
             type: "body",
             parameters: [r.customerName, suit, inr(r.price)].map((text) => ({
               type: "text",
-              text,
+              text: tplParam(text),
             })),
           },
         ],
